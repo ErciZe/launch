@@ -1,0 +1,32 @@
+port: 3000
+
+defaults:
+  runtime: tmux
+  agent: claude-code
+  workspace: worktree
+  notifiers: [webhook]
+
+projects:
+  launch:
+    name: launch
+    repo: test/launch
+    path: /tmp/launch-test
+    defaultBranch: main
+    sessionPrefix: launch
+
+reactions:
+  ci-failed:
+    auto: true
+    action: send-to-agent
+    retries: 2
+  changes-requested:
+    auto: true
+    action: send-to-agent
+    escalateAfter: 30m
+  approved-and-green:
+    auto: false
+    action: notify
+
+notifiers:
+  webhook:
+    url: http://127.0.0.1:8788/ao/webhook
